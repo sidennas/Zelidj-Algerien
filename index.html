@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فسيفساء الذاكرة: رحلة في فن الزليج الجزائري | المكتبة الرئيسية للمطالعة العمومية - غليزان</title>
+    <!-- تحميل الخطوط العربية الأصيلة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        limestone: '#FAF7F0',
+                        limestoneDark: '#EFE7D6',
+                        cobalt: '#1B365D',
+                        turquoise: '#008080',
+                        emeraldTile: '#1E6B52',
+                        saffron: '#D49B2A',
+                        terracotta: '#B84A39',
+                        charcoal: '#1E242B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* خلفية حجرية دافئة بنقش هندسي خفيف مستوحى من الزليج الجزائري */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF7F0;
+            background-image:
+                radial-gradient(circle at 25px 25px, rgba(0, 128, 128, 0.06) 2px, transparent 0),
+                radial-gradient(circle at 75px 75px, rgba(212, 155, 42, 0.07) 2px, transparent 0),
+                linear-gradient(45deg, rgba(27, 54, 93, 0.025) 25%, transparent 25%, transparent 75%, rgba(27, 54, 93, 0.025) 75%),
+                linear-gradient(-45deg, rgba(27, 54, 93, 0.025) 25%, transparent 25%, transparent 75%, rgba(27, 54, 93, 0.025) 75%);
+            background-size: 100px 100px, 100px 100px, 50px 50px, 50px 50px;
+            color: #1E242B;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-literary {
+            font-family: 'Amiri', serif;
+        }
+
+        /* العلامة المائية الدائمة SM/1628 */
+        .watermark-fixed {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.045;
+            user-select: none;
+        }
+
+        .watermark-fixed span {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            font-size: clamp(4rem, 16vw, 13rem);
+            color: #1B365D;
+            transform: rotate(-20deg);
+            letter-spacing: 0.18em;
+        }
+
+        /* شريط زخرفي علوي وسفلي بألوان الزليج */
+        .zellige-ribbon {
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #1B365D 0px, #1B365D 24px,
+                #D49B2A 24px, #D49B2A 32px,
+                #008080 32px, #008080 56px,
+                #B84A39 56px, #B84A39 64px,
+                #1E6B52 64px, #1E6B52 88px,
+                #FAF7F0 88px, #FAF7F0 96px
+            );
+        }
+
+        /* بطاقة زليجية أنيقة */
+        .zellige-card {
+            background: rgba(255, 253, 249, 0.96);
+            border: 2px solid #D49B2A;
+            box-shadow: 0 14px 36px rgba(27, 54, 93, 0.10), inset 0 0 0 4px rgba(0, 128, 128, 0.08);
+        }
+
+        /* أزرار الخيارات */
+        .option-tile {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1.5px solid rgba(27, 54, 93, 0.22);
+            background: #FFFFFF;
+        }
+
+        .option-tile:hover:not(:disabled) {
+            border-color: #008080;
+            background: rgba(0, 128, 128, 0.06);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 128, 128, 0.12);
+        }
+
+        .option-correct {
+            background: rgba(30, 107, 82, 0.12) !important;
+            border-color: #1E6B52 !important;
+            color: #114232 !important;
+            font-weight: 700;
+        }
+
+        .option-wrong {
+            background: rgba(184, 74, 57, 0.12) !important;
+            border-color: #B84A39 !important;
+            color: #7A2A1E !important;
+        }
+
+        /* انتقالات قطع الزليج التفاعلية */
+        .tile-piece {
+            transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: center;
+        }
+
+        .tile-unrestored {
+            fill: #E8E0D0;
+            stroke: #B8AE9C;
+            stroke-width: 1.5;
+            opacity: 0.65;
+        }
+
+        .tile-restored {
+            opacity: 1;
+            stroke: #1E242B;
+            stroke-width: 1.8;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        .just-restored {
+            animation: pulseGlow 0.7s ease-in-out;
+        }
+
+        /* حواف زخرفية مستوحاة من الزليج الجزائري للشهادة مع قلب فاتح واضح للطباعة */
+        .certificate-zellige-border {
+            background-color: #FFFDF8;
+            border: 14px solid transparent;
+            border-image: repeating-linear-gradient(
+                135deg,
+                #1B365D 0px, #1B365D 14px,
+                #D49B2A 14px, #D49B2A 22px,
+                #008080 22px, #008080 36px,
+                #1E6B52 36px, #1E6B52 50px,
+                #B84A39 50px, #B84A39 58px,
+                #FAF7F0 58px, #FAF7F0 66px
+            ) 14 round;
+            box-shadow: 0 20px 45px rgba(27, 54, 93, 0.16);
+            position: relative;
+        }
+
+        .certificate-inner-mat {
+            background-color: #FFFDF8;
+            background-image: radial-gradient(rgba(212, 155, 42, 0.12) 1px, transparent 1px);
+            background-size: 18px 18px;
+            border: 2px solid #D49B2A;
+            position: relative;
+        }
+
+        /* إعدادات الطباعة لإخراج الشهادة فقط بدقة عالية */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #certificate-printable, #certificate-printable * {
+                visibility: visible;
+            }
+            #certificate-printable {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between selection:bg-amber-300/40 selection:text-cobalt">
+
+    <!-- العلامة المائية الدائمة SM/1628 -->
+    <div class="watermark-fixed" aria-hidden="true">
+        <span>SM/1628</span>
+    </div>
+
+    <!-- الشريط الزليجي العلوي -->
+    <div class="zellige-ribbon w-full relative z-20 no-print"></div>
+
+    <!-- الترويسة المؤسسية الرسمية (بدون عبارة المناسبة وبدون الرمز المرجعي في الأعلى) -->
+    <header class="relative z-10 w-full bg-white/95 backdrop-blur-md border-b-2 border-saffron/50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 md:py-4">
+            <div class="flex items-center justify-between gap-2 md:gap-6">
+
+                <!-- شعار وزارة الثقافة والفنون الرسمي (أعلى اليمين) -->
+                <div class="flex flex-col items-center shrink-0 w-18 sm:w-22 md:w-26">
+                    <div class="w-16 h-20 sm:w-20 sm:h-24 md:w-22 md:h-26 bg-white rounded-xl p-1 shadow-sm border border-saffron/40 flex items-center justify-center">
+                        <svg viewBox="0 0 220 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار وزارة الثقافة والفنون الجزائر">
+                            <rect width="220" height="260" fill="#FFFFFF"/>
+                            <path d="M110 8 C132 22, 175 38, 195 72 C205 90, 200 108, 208 122 L208 214 L12 214 L12 122 C20 108, 15 90, 25 72 C45 38, 88 22, 110 8 Z" fill="#1E3B20" stroke="#A68238" stroke-width="5"/>
+                            <path d="M110 14 C130 27, 170 42, 189 74 C198 90, 194 107, 202 120 L202 208 L18 208 L18 120 C26 107, 22 90, 31 74 C50 42, 90 27, 110 14 Z" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <text x="110" y="76" text-anchor="middle" fill="#FFFFFF" font-family="'Amiri', serif" font-weight="700" font-size="36">وزارة</text>
+                            <text x="110" y="116" text-anchor="middle" fill="#FFFFFF" font-family="'Amiri', serif" font-weight="700" font-size="36">الثقافة</text>
+                            <text x="110" y="156" text-anchor="middle" fill="#FFFFFF" font-family="'Amiri', serif" font-weight="700" font-size="36">والفنون</text>
+                            <text x="110" y="193" text-anchor="middle" fill="#C49A45" font-family="'Cairo', sans-serif" font-weight="800" font-size="25">الجزائر</text>
+                            <rect x="6" y="216" width="208" height="36" fill="#A68238"/>
+                            <text x="110" y="239" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="13.5" letter-spacing="0.4">MINISTRY OF CULTURE AND ARTS</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- النص المؤسسي الرسمي (أعلى الوسط بالضبط) -->
+                <div class="text-center flex-1 px-1">
+                    <p class="text-xs sm:text-sm md:text-base font-extrabold text-cobalt">الجمهورية الجزائرية الديمقراطية الشعبية</p>
+                    <p class="text-xs sm:text-sm md:text-base font-bold text-emeraldTile mt-0.5">وزارة الثقافة والفنون</p>
+                    <h1 class="text-xs sm:text-base md:text-lg lg:text-xl font-black text-charcoal mt-1 leading-snug">
+                        المكتبة الرئيسية للمطالعة العمومية المجاهد تركي قويدر لولاية غليزان
+                    </h1>
+                </div>
+
+                <!-- شعار المكتبة الرئيسية للمطالعة العمومية لولاية غليزان (أعلى اليسار) -->
+                <div class="flex flex-col items-center shrink-0 w-18 sm:w-22 md:w-26">
+                    <div class="w-18 h-14 sm:w-22 sm:h-18 md:w-26 md:h-20 bg-white rounded-xl p-1.5 shadow-sm border border-saffron/40 flex items-center justify-center">
+                        <svg viewBox="0 0 280 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار المكتبة الرئيسية للمطالعة العمومية لولاية غليزان">
+                            <rect width="280" height="160" fill="#FFFFFF"/>
+                            <g fill="none" stroke="#137E98" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 136 C55 148, 112 135, 140 148 C168 135, 225 148, 268 136" stroke-width="11"/>
+                                <rect x="122" y="144" width="36" height="9" fill="#137E98" stroke="none"/>
+                                <path d="M16 132 L48 42" stroke-width="7"/>
+                                <path d="M264 132 L232 42" stroke-width="7"/>
+                                <path d="M62 28 C88 34, 118 14, 140 28 C162 14, 192 34, 218 28 L244 116 C205 124, 168 106, 140 124 C112 106, 75 124, 36 116 Z" stroke-width="7.5" fill="#FFFFFF"/>
+                                <line x1="140" y1="28" x2="140" y2="124" stroke-width="7.5"/>
+                            </g>
+                            <g fill="#111111">
+                                <path d="M108 26 H138 C153 26, 161 34, 161 45 C161 54, 155 60, 147 62 C158 65, 165 73, 165 84 C165 97, 155 104, 139 104 H126 L126 116 H120 V90 H108 Z M115 32 V58 H135 C145 58, 151 53, 151 45 C151 37, 145 32, 135 32 Z M126 65 V97 H138 C149 97, 156 92, 156 83 C156 74, 149 65, 137 65 Z"/>
+                                <path d="M137 97 L153 97 L172 115 H146 Z"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى التفاعلي الرئيسي -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-3 sm:px-5 py-6 md:py-8">
+        <div class="w-full max-w-4xl">
+
+            <!-- 1. شاشة البداية (Welcome Screen) -->
+            <section id="screen-welcome" class="zellige-card rounded-3xl p-6 md:p-10 text-center">
+
+                <!-- عرض مصغر للوحة الزليج الجزائري في البداية -->
+                <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-5 relative flex items-center justify-center">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="زخرفة الزليج الجزائري">
+                        <rect x="10" y="10" width="180" height="180" rx="24" fill="#1B365D" stroke="#D49B2A" stroke-width="4"/>
+                        <rect x="20" y="20" width="160" height="160" rx="16" fill="#FAF7F0" stroke="#008080" stroke-width="2"/>
+                        <polygon points="100,26 122,78 174,100 122,122 100,174 78,122 26,100 78,78" fill="#008080" stroke="#1E242B" stroke-width="2"/>
+                        <polygon points="100,26 122,78 174,100 122,122 100,174 78,122 26,100 78,78" fill="#D49B2A" stroke="#1E242B" stroke-width="2" transform="rotate(45 100 100)"/>
+                        <circle cx="100" cy="100" r="24" fill="#B84A39" stroke="#FAF7F0" stroke-width="3"/>
+                        <polygon points="100,82 106,94 118,100 106,106 100,118 94,106 82,100 94,94" fill="#FAF7F0"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-literary text-3xl sm:text-4xl md:text-5xl font-bold text-cobalt mb-2">
+                    فسيفساء الذاكرة
+                </h2>
+                <p class="text-base sm:text-lg font-extrabold text-turquoise mb-3">
+                    رحلة في فن الزليج الجزائري
+                </p>
+                <p class="text-sm md:text-base text-slate-700 max-w-2xl mx-auto leading-relaxed mb-7">
+                    اختبر معارفك في تاريخ العمارة والزخرفة الجزائرية، ورمّم <strong>لوحة الزليج الثمانية</strong> قطعةً تلو الأخرى مع كل إجابة صحيحة لتحصل على لقبك الحرفي وشهادة تقدير رسمية.
+                </p>
+
+                <!-- بطاقات تعريفية -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-7 text-right">
+                    <div class="bg-limestone/80 border border-turquoise/25 rounded-2xl p-4">
+                        <div class="text-cobalt font-extrabold text-sm mb-1">💠 10 قطع لترميم اللوحة</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">كل إجابة صحيحة تُعيد البريق واللون إلى جزء من لوحة الزليج.</p>
+                    </div>
+                    <div class="bg-limestone/80 border border-saffron/35 rounded-2xl p-4">
+                        <div class="text-terracotta font-extrabold text-sm mb-1">🏛️ معالم ومدارس عريقة</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">جولة معرفية بين قصر المشور بتلمسان، قصور القصبة، وقصر الباي.</p>
+                    </div>
+                    <div class="bg-limestone/80 border border-emeraldTile/25 rounded-2xl p-4">
+                        <div class="text-emeraldTile font-extrabold text-sm mb-1">📜 شهادة تقدير فورية</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">احصل على شهادة قابلة للطباعة أو الحفظ ومشاركة النتيجة على فيسبوك.</p>
+                    </div>
+                </div>
+
+                <!-- إدخال الاسم وخيار المؤقت -->
+                <div class="max-w-md mx-auto space-y-4 text-right">
+                    <div>
+                        <label for="player-name" class="block text-sm font-extrabold text-charcoal mb-1.5">
+                            الاسم واللقب (اختياري – ليُدرج في شهادة التقدير):
+                        </label>
+                        <input type="text" id="player-name" maxlength="50" placeholder="أدخل اسمك الكامل هنا (أو اتركه لاسم افتراضي)..."
+                            class="w-full px-4 py-3.5 rounded-2xl bg-white border-2 border-cobalt/25 text-charcoal placeholder-slate-400 focus:outline-none focus:border-turquoise focus:ring-2 focus:ring-turquoise/15 text-base font-semibold">
+                    </div>
+
+                    <!-- خيار المؤقت -->
+                    <div class="flex items-center justify-between bg-limestone border border-saffron/35 rounded-2xl px-4 py-3">
+                        <div>
+                            <span class="text-sm font-bold text-charcoal block">تفعيل مؤقت التحدي (30 ثانية للسؤال)</span>
+                            <span class="text-xs text-slate-500">أو أوقفه للاستمتاع بالأسئلة بهدوء دون استعجال</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0 mr-2">
+                            <input type="checkbox" id="timer-toggle" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-turquoise"></div>
+                        </label>
+                    </div>
+
+                    <button id="start-btn"
+                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-cobalt via-turquoise to-emeraldTile text-white font-extrabold text-base md:text-lg shadow-lg shadow-cobalt/20 hover:brightness-105 active:scale-[0.99] transition cursor-pointer">
+                        ابدأ ترميم لوحة الزليج ❖
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. شاشة اللعب التفاعلية (Quiz + Live Zellige Restoration Board) -->
+            <section id="screen-quiz" class="hidden space-y-5">
+
+                <!-- الشريط العلوي للمعلومات -->
+                <div class="zellige-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span id="question-counter" class="bg-cobalt text-white px-3 py-1 rounded-xl text-xs md:text-sm font-bold">
+                            القطعة 1 من 10
+                        </span>
+                        <span id="question-category" class="bg-saffron/20 text-charcoal border border-saffron/40 px-3 py-1 rounded-xl text-xs md:text-sm font-bold">
+                            تاريخ وعمارة
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <div id="timer-badge" class="flex items-center gap-1 bg-limestone border border-cobalt/25 px-3 py-1 rounded-xl text-xs md:text-sm font-extrabold text-cobalt">
+                            <span>⏱️</span>
+                            <span id="timer-text">30 ث</span>
+                        </div>
+                        <div class="bg-emeraldTile/15 border border-emeraldTile/35 text-emeraldTile px-3 py-1 rounded-xl text-xs md:text-sm font-extrabold">
+                            الرصيد: <span id="score-display">0</span> نقطة
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تخطيط متجاوب: لوحة ترميم الزليج + بطاقة السؤال -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                    <!-- لوحة ترميم الزليج التفاعلية -->
+                    <div class="lg:col-span-4 zellige-card rounded-3xl p-4 sm:p-5 text-center">
+                        <h3 class="text-sm font-extrabold text-cobalt mb-1">لوحة الزليج قيد الترميم</h3>
+                        <p class="text-xs text-slate-600 mb-3">
+                            القطع المرمّمة: <strong id="restored-count" class="text-turquoise">0</strong> / 10
+                        </p>
+
+                        <!-- لوحة SVG تفاعلية من 10 قطع زليجية تضيء تدريجياً -->
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 lg:w-full lg:h-auto max-w-[240px] mx-auto">
+                            <svg id="zellige-board" viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="لوحة الزليج الجزائري التفاعلية">
+                                <rect x="6" y="6" width="228" height="228" rx="22" fill="#F2ECE1" stroke="#D49B2A" stroke-width="3"/>
+                                <rect x="14" y="14" width="212" height="212" rx="16" fill="#FAF7F0" stroke="#1B365D" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                                <!-- القطعة 1: الزاوية العلوية اليمنى -->
+                                <path id="tile-piece-0" data-color="#1B365D" class="tile-piece tile-unrestored"
+                                    d="M22,22 L76,22 L54,54 L22,76 Z"/>
+                                <!-- القطعة 2: الزاوية العلوية اليسرى -->
+                                <path id="tile-piece-1" data-color="#1B365D" class="tile-piece tile-unrestored"
+                                    d="M218,22 L164,22 L186,54 L218,76 Z"/>
+                                <!-- القطعة 3: الزاوية السفلية اليسرى -->
+                                <path id="tile-piece-2" data-color="#1B365D" class="tile-piece tile-unrestored"
+                                    d="M218,218 L164,218 L186,186 L218,164 Z"/>
+                                <!-- القطعة 4: الزاوية السفلية اليمنى -->
+                                <path id="tile-piece-3" data-color="#1B365D" class="tile-piece tile-unrestored"
+                                    d="M22,218 L76,218 L54,186 L22,164 Z"/>
+
+                                <!-- القطعة 5: الرأس العلوي والسفلي -->
+                                <path id="tile-piece-4" data-color="#008080" class="tile-piece tile-unrestored"
+                                    d="M120,24 L138,68 L120,84 L102,68 Z M120,216 L138,172 L120,156 L102,172 Z"/>
+                                <!-- القطعة 6: الرأس الأيمن والأيسر -->
+                                <path id="tile-piece-5" data-color="#008080" class="tile-piece tile-unrestored"
+                                    d="M24,120 L68,102 L84,120 L68,138 Z M216,120 L172,102 L156,120 L172,138 Z"/>
+                                <!-- القطعة 7: الأقطار المائلة (يمين أعلى ويسار أسفل) -->
+                                <path id="tile-piece-6" data-color="#1E6B52" class="tile-piece tile-unrestored"
+                                    d="M54,54 L94,68 L84,84 L68,94 Z M186,186 L146,172 L156,156 L172,146 Z"/>
+                                <!-- القطعة 8: الأقطار المائلة (يسار أعلى ويمين أسفل) -->
+                                <path id="tile-piece-7" data-color="#1E6B52" class="tile-piece tile-unrestored"
+                                    d="M186,54 L146,68 L156,84 L172,94 Z M54,186 L94,172 L84,156 L68,146 Z"/>
+
+                                <!-- القطعة 9: الإطار المثمن الذهبي المركزي -->
+                                <polygon id="tile-piece-8" data-color="#D49B2A" class="tile-piece tile-unrestored"
+                                    points="120,76 151,89 164,120 151,151 120,164 89,151 76,120 89,89"/>
+                                <!-- القطعة 10: النجمة المركزية القرميدية المضيئة -->
+                                <polygon id="tile-piece-9" data-color="#B84A39" class="tile-piece tile-unrestored"
+                                    points="120,88 130,110 152,120 130,130 120,152 110,130 88,120 110,110"/>
+                            </svg>
+                        </div>
+
+                        <!-- شريط التقدم -->
+                        <div class="w-full h-2.5 bg-limestoneDark rounded-full overflow-hidden mt-3 border border-saffron/30">
+                            <div id="progress-bar" class="h-full bg-gradient-to-l from-cobalt via-turquoise to-saffron transition-all duration-500" style="width: 10%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة السؤال والخيارات -->
+                    <div class="lg:col-span-8 zellige-card rounded-3xl p-5 sm:p-7">
+                        <h3 id="question-text" class="font-literary text-2xl sm:text-3xl font-bold text-charcoal leading-relaxed mb-5">
+                            <!-- نص السؤال -->
+                        </h3>
+
+                        <!-- خيارات الإجابة -->
+                        <div id="options-container" class="grid grid-cols-1 gap-3 mb-5">
+                            <!-- الخيارات -->
+                        </div>
+
+                        <!-- بطاقة الإضاءة التراثية -->
+                        <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 mb-5 border-2 transition-all">
+                            <div class="flex items-start gap-3">
+                                <span id="feedback-icon" class="text-2xl mt-0.5">✨</span>
+                                <div>
+                                    <h4 id="feedback-title" class="font-extrabold text-base mb-1">إجابة موفقة!</h4>
+                                    <p id="feedback-explanation" class="text-sm leading-relaxed"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- زر التالي -->
+                        <div class="flex justify-end">
+                            <button id="next-btn" class="hidden px-7 py-3.5 rounded-2xl bg-cobalt hover:bg-turquoise text-white font-extrabold text-sm md:text-base transition cursor-pointer shadow-md">
+                                القطعة التالية ←
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 3. شاشة الختام والنتيجة والشهادة (Result Screen) -->
+            <section id="screen-result" class="hidden space-y-6">
+
+                <!-- بطاقة النتيجة -->
+                <div class="zellige-card rounded-3xl p-6 md:p-8 text-center">
+                    <div class="inline-block px-4 py-1 rounded-full bg-turquoise/15 border border-turquoise/35 text-turquoise text-xs md:text-sm font-extrabold mb-3">
+                        اكتملت رحلة فسيفساء الذاكرة
+                    </div>
+
+                    <h2 id="result-title" class="font-literary text-3xl md:text-4xl font-bold text-cobalt mb-2">
+                        <!-- اللقب -->
+                    </h2>
+                    <p id="result-subtitle" class="text-sm md:text-base text-slate-700 max-w-xl mx-auto mb-5 leading-relaxed">
+                        <!-- الوصف -->
+                    </p>
+
+                    <div class="inline-flex flex-wrap items-center justify-center gap-6 bg-limestone border-2 border-saffron/45 rounded-2xl px-6 py-4 mb-6">
+                        <div class="text-center">
+                            <span class="block text-xs font-bold text-slate-500">النتيجة النهائية</span>
+                            <span class="text-2xl md:text-3xl font-black text-cobalt"><span id="final-score">0</span> / 100</span>
+                        </div>
+                        <div class="h-10 w-px bg-saffron/40 hidden sm:block"></div>
+                        <div class="text-center">
+                            <span class="block text-xs font-bold text-slate-500">قطع الزليج المرمّمة</span>
+                            <span class="text-2xl md:text-3xl font-black text-emeraldTile"><span id="correct-count">0</span> / 10</span>
+                        </div>
+                    </div>
+
+                    <!-- حقل تعديل أو إدخال الاسم في شاشة الختام لتخصيص الشهادة مباشرة -->
+                    <div class="max-w-md mx-auto mb-6 text-right no-print">
+                        <label for="result-player-name" class="block text-xs sm:text-sm font-extrabold text-cobalt mb-1.5">
+                            تخصيص الاسم على شهادة الشكر والتقدير:
+                        </label>
+                        <input type="text" id="result-player-name" maxlength="50" placeholder="اكتب اسمك الكامل ليظهر في الشهادة أدناه..."
+                            class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-cobalt/25 text-charcoal placeholder-slate-400 focus:outline-none focus:border-turquoise text-sm sm:text-base font-bold">
+                    </div>
+
+                    <!-- أزرار المشاركة والطباعة -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+                        <button id="copy-share-btn"
+                            class="px-5 py-3.5 rounded-2xl bg-[#1877F2] hover:bg-[#166FE5] text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer shadow">
+                            <span>📋</span>
+                            <span>نسخ النتيجة لمشاركتها على فيسبوك</span>
+                        </button>
+                        <button id="print-cert-btn"
+                            class="px-5 py-3.5 rounded-2xl bg-saffron hover:bg-amber-500 text-charcoal font-extrabold text-sm flex items-center gap-2 transition cursor-pointer shadow">
+                            <span>🖨️</span>
+                            <span>طباعة / حفظ الشهادة (PDF)</span>
+                        </button>
+                        <button id="restart-btn"
+                            class="px-5 py-3.5 rounded-2xl bg-white hover:bg-limestone border-2 border-cobalt/25 text-cobalt font-bold text-sm transition cursor-pointer">
+                            إعادة اللعب ↻
+                        </button>
+                    </div>
+
+                    <p id="copy-toast" class="hidden mt-3 text-xs md:text-sm text-emeraldTile font-extrabold">
+                        ✅ تم نسخ النتيجة بنجاح! يمكنك الآن لصقها في تعليقات منشور المسابقة على صفحة فيسبوك.
+                    </p>
+                </div>
+
+                <!-- الشهادة التقديرية بحواف زليج جزائري وشعارين زليجيين، خالية من أي أختام أو توقيعات إدارية -->
+                <div id="certificate-printable" class="certificate-zellige-border rounded-2xl p-2 sm:p-3 overflow-hidden">
+                    <div class="certificate-inner-mat rounded-xl p-5 sm:p-9 md:p-11">
+
+                        <!-- علامة مائية داخل الشهادة -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.055] select-none">
+                            <span class="font-black text-6xl md:text-8xl text-cobalt -rotate-12 tracking-widest">SM/1628</span>
+                        </div>
+
+                        <!-- رأسية الشهادة المؤسسية مع الشعارين المزخرفين بالزليج الجزائري -->
+                        <div class="relative z-10 flex items-center justify-between gap-2 border-b-2 border-saffron/60 pb-4 mb-6">
+
+                            <!-- شعار وزارة الثقافة والفنون بإطار الزليج الجزائري (أعلى اليمين) -->
+                            <div class="w-18 sm:w-22 md:w-26 flex flex-col items-center shrink-0">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-xl p-0.5 border-2 border-saffron shadow-sm overflow-hidden bg-white">
+                                    <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار وزارة الثقافة والفنون بالزليج الجزائري">
+                                        <rect width="240" height="240" fill="#FAF6EE"/>
+                                        <!-- إطار الزليج الهندسي الخارجي -->
+                                        <rect x="4" y="4" width="232" height="232" fill="none" stroke="#1E6B52" stroke-width="5"/>
+                                        <rect x="11" y="11" width="218" height="218" fill="none" stroke="#D49B2A" stroke-width="3" stroke-dasharray="10 5"/>
+                                        <!-- نجوم وزخارف زليجية في الزوايا -->
+                                        <polygon points="24,24 34,20 38,10 42,20 52,24 42,28 38,38 34,28" fill="#1B65A8"/>
+                                        <polygon points="216,24 206,20 202,10 198,20 188,24 198,28 202,38 206,28" fill="#1B65A8"/>
+                                        <polygon points="24,216 34,212 38,202 42,212 52,216 42,220 38,230 34,220" fill="#B8332A"/>
+                                        <polygon points="216,216 206,212 202,202 198,212 188,216 198,220 202,230 206,220" fill="#B8332A"/>
+                                        <!-- قوس الزليج الأخضر الداكن -->
+                                        <path d="M120 22 C142 36, 178 52, 192 84 L192 174 L48 174 L48 84 C62 52, 98 36, 120 22 Z" fill="#1A472A" stroke="#D49B2A" stroke-width="5"/>
+                                        <text x="120" y="72" text-anchor="middle" fill="#FAF6EE" font-family="'Amiri', serif" font-weight="700" font-size="30">وزارة</text>
+                                        <text x="120" y="106" text-anchor="middle" fill="#FAF6EE" font-family="'Amiri', serif" font-weight="700" font-size="30">الثقافة</text>
+                                        <text x="120" y="140" text-anchor="middle" fill="#FAF6EE" font-family="'Amiri', serif" font-weight="700" font-size="30">والفنون</text>
+                                        <text x="120" y="166" text-anchor="middle" fill="#E5B84B" font-family="'Cairo', sans-serif" font-weight="800" font-size="20">الجزائر</text>
+                                        <!-- شريط سفلي زليجي -->
+                                        <rect x="48" y="176" width="144" height="32" rx="3" fill="#C48B28" stroke="#1E242B" stroke-width="1.5"/>
+                                        <text x="120" y="196" text-anchor="middle" fill="#FFFDF8" font-family="Arial, sans-serif" font-weight="700" font-size="10.5" letter-spacing="0.3">MINISTRY OF CULTURE AND ARTS</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- النص المؤسسي في الوسط بالضبط -->
+                            <div class="text-center flex-1 px-1">
+                                <p class="text-xs sm:text-sm md:text-base font-extrabold text-cobalt">الجمهورية الجزائرية الديمقراطية الشعبية</p>
+                                <p class="text-xs sm:text-sm md:text-base font-bold text-emeraldTile">وزارة الثقافة والفنون</p>
+                                <p class="text-xs sm:text-sm md:text-base font-black text-charcoal mt-0.5 leading-snug">
+                                    المكتبة الرئيسية للمطالعة العمومية المجاهد تركي قويدر لولاية غليزان
+                                </p>
+                            </div>
+
+                            <!-- شعار المكتبة الرئيسية للمطالعة العمومية لولاية غليزان بإطار الزليج الجزائري (أعلى اليسار) -->
+                            <div class="w-18 sm:w-22 md:w-26 flex flex-col items-center shrink-0">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-xl p-0.5 border-2 border-saffron shadow-sm overflow-hidden bg-white">
+                                    <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار المكتبة الرئيسية للمطالعة العمومية لولاية غليزان بالزليج الجزائري">
+                                        <rect width="240" height="240" fill="#FAF6EE"/>
+                                        <!-- إطار الزليج الهندسي الخارجي -->
+                                        <rect x="4" y="4" width="232" height="232" fill="none" stroke="#1E6B52" stroke-width="5"/>
+                                        <rect x="11" y="11" width="218" height="218" fill="none" stroke="#D49B2A" stroke-width="3" stroke-dasharray="10 5"/>
+                                        <!-- نجوم وزخارف زليجية في الزوايا -->
+                                        <polygon points="24,24 34,20 38,10 42,20 52,24 42,28 38,38 34,28" fill="#1B65A8"/>
+                                        <polygon points="216,24 206,20 202,10 198,20 188,24 198,28 202,38 206,28" fill="#1B65A8"/>
+                                        <polygon points="24,216 34,212 38,202 42,212 52,216 42,220 38,230 34,220" fill="#B8332A"/>
+                                        <polygon points="216,216 206,212 202,202 198,212 188,216 198,220 202,230 206,220" fill="#B8332A"/>
+                                        <!-- قوس الكتاب المفتوح الداخلي -->
+                                        <path d="M120 20 C145 34, 184 52, 198 86 L198 156 L42 156 L42 86 C56 52, 95 34, 120 20 Z" fill="#FFFDF8" stroke="#D49B2A" stroke-width="4.5"/>
+                                        <!-- الكتاب الأزرق الفيروزي -->
+                                        <g fill="none" stroke="#137E98" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M62 134 C88 142, 108 134, 120 142 C132 134, 152 142, 178 134" stroke-width="6"/>
+                                            <path d="M76 58 C94 63, 108 52, 120 60 C132 52, 146 63, 164 58 L178 118 C154 123, 134 112, 120 123 C106 112, 86 123, 62 118 Z" stroke-width="5" fill="#FFFDF8"/>
+                                            <line x1="120" y1="60" x2="120" y2="123" stroke-width="5"/>
+                                        </g>
+                                        <!-- الحرفان المتداخلان B و R -->
+                                        <g fill="#111111">
+                                            <path d="M102 58 H120 C129 58, 134 63, 134 70 C134 76, 130 80, 125 81 C132 83, 136 88, 136 95 C136 104, 130 108, 120 108 H112 V98 H102 Z M107 62 V78 H119 C125 78, 129 75, 129 70 C129 65, 125 62, 119 62 Z M112 83 V103 H120 C127 103, 131 100, 131 94 C131 88, 127 83, 119 83 Z"/>
+                                            <path d="M120 103 L130 103 L142 115 H125 Z"/>
+                                        </g>
+                                        <!-- شريط سفلي أخضر زليجي بالاسم -->
+                                        <rect x="34" y="158" width="172" height="52" rx="4" fill="#1A472A" stroke="#D49B2A" stroke-width="3"/>
+                                        <text x="120" y="178" text-anchor="middle" fill="#FFFDF8" font-family="'Cairo', sans-serif" font-weight="700" font-size="11.5">المكتبة الرئيسية للمطالعة العمومية</text>
+                                        <text x="120" y="198" text-anchor="middle" fill="#E5B84B" font-family="'Cairo', sans-serif" font-weight="800" font-size="12">❖ لولاية غليزان ❖</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- متن الشهادة -->
+                        <div class="relative z-10 text-center space-y-4 py-2">
+                            <div class="inline-flex items-center gap-2 text-saffron font-bold text-sm">
+                                <span>❖</span>
+                                <span>❖</span>
+                                <span>❖</span>
+                            </div>
+                            <h3 class="font-literary text-3xl md:text-4xl font-bold text-cobalt">
+                                شهادة شكر وتقدير
+                            </h3>
+                            <p class="text-sm md:text-base text-slate-700 font-bold">
+                                تتقدم المكتبة الرئيسية للمطالعة العمومية المجاهد تركي قويدر لولاية غليزان بأسمى عبارات التقدير إلى المشارك(ة):
+                            </p>
+
+                            <div class="py-2">
+                                <span id="cert-player-name" class="font-literary text-2xl md:text-4xl font-bold text-charcoal border-b-2 border-saffron px-8 pb-1 inline-block">
+                                    زائر المكتبة الكريم
+                                </span>
+                            </div>
+
+                            <p class="text-sm md:text-base text-slate-800 max-w-2xl mx-auto leading-loose">
+                                نظير مشاركته(ا) الفاعلة في المسابقة الثقافية الرقمية <strong>«فسيفساء الذاكرة: رحلة في فن الزليج الجزائري»</strong>، وحصوله(ا) على لقب <strong id="cert-rank" class="text-turquoise">«معلّم زليج خبير»</strong> بنتيجة <strong id="cert-score" class="text-cobalt">100 / 100</strong>.
+                            </p>
+                        </div>
+
+                        <!-- ذيل الشهادة (الرمز المرجعي فقط دون أي أختام أو توقيعات إدارية ودون عبارة المناسبة) -->
+                        <div class="relative z-10 flex flex-wrap items-center justify-center mt-8 pt-4 border-t border-saffron/45 text-xs md:text-sm text-charcoal font-bold">
+                            <span class="font-mono text-cobalt bg-limestone border border-saffron/60 px-4 py-1 rounded-lg">
+                                الرمز المرجعي: SM/1628
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة (يحتوي على الرمز المرجعي SM/1628 فقط دون عبارة المناسبة) -->
+    <footer class="relative z-10 border-t border-saffron/40 bg-white/95 py-4 px-4 text-center text-xs text-slate-600 no-print">
+        <p class="text-cobalt font-extrabold">
+            المكتبة الرئيسية للمطالعة العمومية المجاهد تركي قويدر لولاية غليزان
+        </p>
+        <p class="mt-1 font-mono font-bold text-turquoise">الرمز المرجعي: SM/1628</p>
+    </footer>
+
+    <!-- الشريط الزليجي السفلي -->
+    <div class="zellige-ribbon w-full relative z-20 no-print"></div>
+
+    <!-- منطق اللعبة التفاعلية -->
+    <script>
+        /**
+         * بنك الأسئلة الثقافية والتاريخية والفنية حول الزليج الجزائري (10 أسئلة)
+         */
+        const zelligeQuestions = [
+            {
+                category: "الأصل والمفهوم",
+                question: "ما هو المعنى الدقيق لكلمة «الزليج» في فن العمارة والزخرفة التقليدية الجزائرية؟",
+                options: [
+                    "قطع صغيرة مصقولة من الطين المزجّج تُركّب بدقة لتشكيل لوحات هندسية",
+                    "الخشب المنقوش بالخط العربي فوق أبواب القصور والمساجد",
+                    "الزجاج الملون الذي يوضع في النوافذ المقوسة فقط",
+                    "النقش البارز على الجبس الأبيض في أسقف القاعات"
+                ],
+                correctIndex: 0,
+                explanation: "الزليج هو فن الفسيفساء الخزفية المصقولة، حيث تُقطع البلاطات الطينية المطلية بالمينا يدوياً وتُجمّع بدقة متناهية لتكسو الجدران والأعمدة والأحواض."
+            },
+            {
+                category: "معالم جزائرية",
+                question: "أيّ قصر تاريخي شهير في غرب الجزائر يُعدّ تحفة معمارية تزدان جدرانه وأروقته بأروع نماذج الزليج الزياني؟",
+                options: [
+                    "قصر المشور في تلمسان",
+                    "قصر الباي في قسنطينة",
+                    "دار عزيزة في الجزائر العاصمة",
+                    "قصر أحمد باي في عنابة"
+                ],
+                correctIndex: 0,
+                explanation: "يشتهر قصر المشور التاريخي في تلمسان بزخارف الزليج الزياني الفريدة التي تجمع بين الهندسة الدقيقة والألوان الفيروزية والذهبية والبيضاء."
+            },
+            {
+                category: "الهندسة والرمزية",
+                question: "ما الاسم الذي يُطلق على النجمة الثمانية المتداخلة التي تتكرر في قلب لوحات الزليج الجزائري؟",
+                options: [
+                    "الخاتم (النجمة الثمانية)",
+                    "المحراب",
+                    "المقرنص",
+                    "الفسقية"
+                ],
+                correctIndex: 0,
+                explanation: "تُعرف النجمة الثمانية في مصطلحات الصنائع التقليدية بـ«الخاتم»، وتنتج عن تداخل مربعين بزاوية 45 درجة لتشكل مركز الإشعاع الهندسي في اللوحة."
+            },
+            {
+                category: "الألوان والمواد",
+                question: "من أين يستمد الزليج التقليدي بريقه ولمعانه المقاوم للرطوبة والحرارة عبر القرون؟",
+                options: [
+                    "من طلائه بطبقة زجاجية (المينا) وحرقه في أفران خاصة بدرجات حرارة عالية",
+                    "من دهنه بالزيوت النباتية الطبيعية كل عام",
+                    "من خلط الطين بمسحوق الرخام الأبيض فقط دون حرق",
+                    "من تغطيته بطبقة رقيقة من الشمع الطبيعي"
+                ],
+                correctIndex: 0,
+                explanation: "تُطلى قطع الطين بأكاسيد معدنية طبيعية ثم تُدخل الفرن لتتزجّج وتكتسب طبقة مينا لامعة تحفظ ألوانها الزاهية لمئات السنين."
+            },
+            {
+                category: "قصور القصبة",
+                question: "في قصور قصبة الجزائر العتيقة (مثل دار مصطفى باشا ودار عزيزة)، كيف يتكامل الزليج مع بقية العناصر المعمارية؟",
+                options: [
+                    "يكسو الجزء السفلي من الجدران ليحميها ويبرز جمال الجبس المنقوش والأقواس أعلاه",
+                    "يُستخدم في تسقيف الأسطح الخارجية بدلاً من القرميد",
+                    "يُوضع في أرضيات المطابخ فقط دون قاعات الاستقبال",
+                    "يقتصر وجوده على الواجهة الخارجية المطلة على الشارع"
+                ],
+                correctIndex: 0,
+                explanation: "في العمارة الجزائرية التقليدية، يكسو الزليج النصف السفلي للجدران وحواف النوافير، بينما يعلوه الجبس المنقوش بدقة وخشب الأرز المزخرف."
+            },
+            {
+                category: "الحرفة والأدوات",
+                question: "ما اسم الأداة الحديدية التقليدية التي يستخدمها «المعلّم الزلّاج» لتقطيع وشطف حواف قطع الزليج يدوياً؟",
+                options: [
+                    "المنقاش (مطرقة التقطيع الحادة)",
+                    "المنوال",
+                    "المكوك",
+                    "السندان"
+                ],
+                correctIndex: 0,
+                explanation: "يستخدم الحرفي مطرقة حادة ذات رأسين تُسمى «المنقاش» لنحت كل قطعة زليج وشطف حافتها من الخلف حتى تتلاصق القطع دون فراغات ظاهرة."
+            },
+            {
+                category: "مدارس الزخرفة",
+                question: "أيّ الألوان الآتية تُعدّ من الألوان الأساسية المميزة للزليج الجزائري التقليدي في تلمسان والجزائر؟",
+                options: [
+                    "الأزرق الفيروزي، الأخضر الزمردي، الأصفر الزعفراني، الأبيض، والأسود",
+                    "الوردي الفاتح، البنفسجي النيون، والرمادي المعدني",
+                    "البرتقالي الفاقع والفضي اللامع فقط",
+                    "الأحمر القاني والبنفسجي الداكن دون أبيض"
+                ],
+                correctIndex: 0,
+                explanation: "تعتمد لوحة ألوان الزليج الجزائري الأصيل على تناغم الأبيض العاجي مع الأزرق النيلي والفيروزي والأخضر والأصفر العسلي والأسود."
+            },
+            {
+                category: "العمارة الدينية",
+                question: "كيف يوظف المعماريون الزليج في المساجد التاريخية والزوايا الجزائرية؟",
+                options: [
+                    "لتزيين المحاريب، قواعد الأعمدة، المآذن، وصحون الوضوء بأشكال هندسية هادئة",
+                    "لكتابة أسماء المتبرعين بأحرف كبيرة على الأبواب",
+                    "لتغطية القباب من الخارج بالكامل في كل المساجد",
+                    "لصناعة المنابر الخشبية المتحركة"
+                ],
+                correctIndex: 0,
+                explanation: "يُضفي الزليج في المساجد والزوايا وقاراً وصفاءً بصرياً، ويبرز خصوصاً في تكسية المآذن وصحون المساجد والمحاريب."
+            },
+            {
+                category: "الشرق الجزائري",
+                question: "في قصر الحاج أحمد باي بمدينة قسنطينة، تشتهر أروقة القصر وحدائقه بتناغم بديع يجمع بين:",
+                options: [
+                    "بلاطات الخزف والزليج الملون مع اللوحات الجدارية وأشجار البرتقال والنخيل",
+                    "الزجاج الحديث والفولاذ المقاوم للصدأ",
+                    "الرسوم الزيتية الأوروبية على القماش فقط",
+                    "الحجر البركاني الأسود دون أي زخارف ملونة"
+                ],
+                correctIndex: 0,
+                explanation: "يُعد قصر الباي في قسنطينة جوهرة معمارية تتلاقى فيها بلاطات الخزف المزجّج والزليج مع الساحات الداخلية والحدائق الغنّاء."
+            },
+            {
+                category: "التوريث والصون",
+                question: "لماذا تُعدّ حرفة الزليج الجزائري من الفنون القائمة على الرياضيات والهندسة؟",
+                options: [
+                    "لأن تركيب الوحدات يعتمد على التناظر، التناسب الهندسي، وتكرار الزوايا بدقة متناهية",
+                    "لأن الحرفي يكتب معادلات جبرية على ظهر كل بلاطة",
+                    "لأن البلاطات تُصنع بأحجام عشوائية غير متساوية",
+                    "لأنها لا تستخدم سوى شكل المربع فقط دون غيره"
+                ],
+                correctIndex: 0,
+                explanation: "تقوم هندسة الزليج على قواعد التناظر المركزي والدوراني، حيث تتفرع الأشكال النجمية والمضلعات من نقطة مركزية في انسجام رياضي مدهش."
+            }
+        ];
+
+        // متغيرات حالة اللعبة
+        let questionsList = [];
+        let currentIndex = 0;
+        let score = 0;
+        let restoredPieces = 0;
+        let playerName = "زائر المكتبة الكريم";
+        let useTimer = true;
+        let timerInterval = null;
+        let timeLeft = 30;
+        let isAnswered = false;
+
+        // عناصر الواجهة
+        const screenWelcome = document.getElementById('screen-welcome');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenResult = document.getElementById('screen-result');
+
+        const playerNameInput = document.getElementById('player-name');
+        const timerToggle = document.getElementById('timer-toggle');
+        const startBtn = document.getElementById('start-btn');
+
+        const questionCounter = document.getElementById('question-counter');
+        const questionCategory = document.getElementById('question-category');
+        const timerBadge = document.getElementById('timer-badge');
+        const timerText = document.getElementById('timer-text');
+        const scoreDisplay = document.getElementById('score-display');
+        const restoredCountEl = document.getElementById('restored-count');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const nextBtn = document.getElementById('next-btn');
+
+        // دالة خلط المصفوفة عشوائياً
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // إعادة تهيئة لوحة الزليج التفاعلية
+        function resetZelligeBoard() {
+            for (let i = 0; i < 10; i++) {
+                const piece = document.getElementById(`tile-piece-${i}`);
+                if (piece) {
+                    piece.classList.remove('tile-restored', 'just-restored');
+                    piece.classList.add('tile-unrestored');
+                    piece.style.fill = '';
+                }
+            }
+            restoredCountEl.textContent = "0";
+        }
+
+        // ترميم قطعة زليج جديدة عند الإجابة الصحيحة
+        function restoreTilePiece(pieceIndex) {
+            const piece = document.getElementById(`tile-piece-${pieceIndex}`);
+            if (!piece) return;
+            const authenticColor = piece.getAttribute('data-color');
+            piece.classList.remove('tile-unrestored');
+            piece.classList.add('tile-restored', 'just-restored');
+            piece.style.fill = authenticColor;
+        }
+
+        // بدء اللعبة
+        startBtn.addEventListener('click', () => {
+            const inputName = playerNameInput.value.trim();
+            playerName = inputName.length >= 2 ? inputName : "زائر المكتبة الكريم";
+            useTimer = timerToggle.checked;
+
+            questionsList = zelligeQuestions.map(q => {
+                const correctText = q.options[q.correctIndex];
+                const shuffled = shuffleArray(q.options);
+                return {
+                    ...q,
+                    shuffledOptions: shuffled,
+                    newCorrectIndex: shuffled.indexOf(correctText)
+                };
+            });
+
+            currentIndex = 0;
+            score = 0;
+            restoredPieces = 0;
+            scoreDisplay.textContent = "0";
+            resetZelligeBoard();
+
+            screenWelcome.classList.add('hidden');
+            screenResult.classList.add('hidden');
+            screenQuiz.classList.remove('hidden');
+
+            renderQuestion();
+        });
+
+        // عرض السؤال الحالي
+        function renderQuestion() {
+            isAnswered = false;
+            clearInterval(timerInterval);
+
+            const q = questionsList[currentIndex];
+            questionCounter.textContent = `القطعة ${currentIndex + 1} من ${questionsList.length}`;
+            questionCategory.textContent = q.category;
+            progressBar.style.width = `${((currentIndex + 1) / questionsList.length) * 100}%`;
+            questionText.textContent = q.question;
+
+            feedbackBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            nextBtn.textContent = currentIndex === questionsList.length - 1 ? "عرض النتيجة والشهادة 📜" : "القطعة التالية ←";
+
+            optionsContainer.innerHTML = "";
+            const letters = ["أ", "ب", "ج", "د"];
+
+            q.shuffledOptions.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-tile w-full text-right p-4 rounded-2xl flex items-center gap-3.5 text-sm md:text-base text-charcoal cursor-pointer';
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-cobalt/10 border border-cobalt/30 text-cobalt font-extrabold flex items-center justify-center shrink-0">
+                        ${letters[idx]}
+                    </span>
+                    <span class="leading-relaxed">${optText}</span>
+                `;
+                btn.addEventListener('click', () => handleAnswer(idx));
+                optionsContainer.appendChild(btn);
+            });
+
+            if (useTimer) {
+                timerBadge.classList.remove('hidden');
+                timeLeft = 30;
+                timerText.textContent = `${timeLeft} ث`;
+                timerBadge.classList.remove('text-terracotta', 'border-terracotta');
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerText.textContent = `${timeLeft} ث`;
+                    if (timeLeft <= 8) {
+                        timerBadge.classList.add('text-terracotta', 'border-terracotta');
+                    }
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        handleTimeOut();
+                    }
+                }, 1000);
+            } else {
+                timerBadge.classList.add('hidden');
+            }
+        }
+
+        // معالجة اختيار الإجابة
+        function handleAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = questionsList[currentIndex];
+            const buttons = optionsContainer.querySelectorAll('button');
+            const isCorrect = selectedIndex === q.newCorrectIndex;
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer');
+                if (idx === q.newCorrectIndex) {
+                    btn.classList.add('option-correct');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('option-wrong');
+                }
+            });
+
+            if (isCorrect) {
+                score += 10;
+                scoreDisplay.textContent = score;
+                restoreTilePiece(restoredPieces);
+                restoredPieces++;
+                restoredCountEl.textContent = restoredPieces;
+                showFeedback(true, "أحسنت! تمّ ترميم قطعة زليج جديدة:", q.explanation);
+            } else {
+                showFeedback(false, "محاولة قريبة.. إليك الإضاءة التراثية:", q.explanation);
+            }
+
+            nextBtn.classList.remove('hidden');
+        }
+
+        // انتهاء وقت السؤال
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = questionsList[currentIndex];
+            const buttons = optionsContainer.querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.newCorrectIndex) {
+                    btn.classList.add('option-correct');
+                }
+            });
+
+            showFeedback(false, "انتهى الوقت المخصص لهذه القطعة:", q.explanation);
+            nextBtn.classList.remove('hidden');
+        }
+
+        // عرض الإضاءة التراثية
+        function showFeedback(isSuccess, title, explanation) {
+            feedbackBox.classList.remove(
+                'hidden',
+                'bg-emeraldTile/10', 'border-emeraldTile', 'text-charcoal',
+                'bg-saffron/15', 'border-saffron'
+            );
+
+            if (isSuccess) {
+                feedbackBox.classList.add('bg-emeraldTile/10', 'border-emeraldTile', 'text-charcoal');
+                feedbackIcon.textContent = "💠";
+            } else {
+                feedbackBox.classList.add('bg-saffron/15', 'border-saffron', 'text-charcoal');
+                feedbackIcon.textContent = "🏛️";
+            }
+
+            feedbackTitle.textContent = title;
+            feedbackExplanation.textContent = explanation;
+        }
+
+        // الانتقال للسؤال التالي أو شاشة النتائج
+        nextBtn.addEventListener('click', () => {
+            currentIndex++;
+            if (currentIndex < questionsList.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // عرض شاشة النتائج والشهادة
+        function showResults() {
+            screenQuiz.classList.add('hidden');
+            screenResult.classList.remove('hidden');
+
+            let rankTitle = "";
+            let rankDesc = "";
+
+            if (score >= 90) {
+                rankTitle = "معلّم زليج خبير وحافظ للتراث 🏆";
+                rankDesc = "إتقان مذهل! لقد أعدتَ الحياة والجمال إلى لوحة الزليج كاملةً بمعرفة عميقة في فنون العمارة والزخرفة الجزائرية.";
+            } else if (score >= 70) {
+                rankTitle = "حرفي متمرّس في هندسة الزليج ✨";
+                rankDesc = "أداء رفيع يعكس ذائقة فنية وثقافية أصيلة واعتزازاً بالموروث المعماري الجزائري.";
+            } else if (score >= 50) {
+                rankTitle = "متذوّق لفنون العمارة الجزائرية 🏛️";
+                rankDesc = "مشاركة جميلة ومفيدة! لقد رمّمتَ جزءاً معتبراً من اللوحة واكتشفت أسراراً جديدة في فن الزليج.";
+            } else {
+                rankTitle = "محبّ للتراث في رحلة الاكتشاف 💠";
+                rankDesc = "خطوة أولى ممتعة في عالم الفسيفساء والزخرفة الجزائرية؛ يمكنك إعادة المحاولة لترميم اللوحة كاملةً.";
+            }
+
+            document.getElementById('result-title').textContent = rankTitle;
+            document.getElementById('result-subtitle').textContent = rankDesc;
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-count').textContent = restoredPieces;
+
+            const cleanRank = rankTitle.replace(/[^\u0600-\u06FF\s]/g, '').trim();
+            const resultNameInput = document.getElementById('result-player-name');
+            resultNameInput.value = playerName === "زائر المكتبة الكريم" ? "" : playerName;
+            document.getElementById('cert-player-name').textContent = playerName;
+            document.getElementById('cert-rank').textContent = `«${cleanRank}»`;
+            document.getElementById('cert-score').textContent = `${score} / 100`;
+        }
+
+        // تحديث الاسم في الشهادة مباشرة عند الكتابة في شاشة النتائج
+        document.getElementById('result-player-name').addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            playerName = val.length >= 2 ? val : "زائر المكتبة الكريم";
+            document.getElementById('cert-player-name').textContent = playerName;
+        });
+
+        // نسخ النتيجة للمشاركة في تعليقات الفيسبوك
+        document.getElementById('copy-share-btn').addEventListener('click', () => {
+            const rankClean = document.getElementById('cert-rank').textContent;
+            const shareText = `أتممتُ تحدي «فسيفساء الذاكرة: رحلة في فن الزليج الجزائري» الذي تنظمه المكتبة الرئيسية للمطالعة العمومية المجاهد تركي قويدر لولاية غليزان!\n💠 قطع الزليج المرمّمة: ${restoredPieces} من 10\n🏅 اللقب المكتسب: ${rankClean}\n📊 النتيجة: ${score} / 100\n#التراث_الجزائري #الزليج_الجزائري #مكتبة_غليزان #SM_1628`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = shareText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 5000);
+        });
+
+        // طباعة أو حفظ الشهادة
+        document.getElementById('print-cert-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // إعادة اللعب
+        document.getElementById('restart-btn').addEventListener('click', () => {
+            screenResult.classList.add('hidden');
+            screenWelcome.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
